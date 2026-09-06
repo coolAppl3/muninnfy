@@ -2168,7 +2168,7 @@ describe('PATCH /details/password', () => {
     expect(res.status).toBe(409);
     expect(res.body).toStrictEqual({
       message: `New password can't match current password.`,
-      reason: 'newPasswordMatchesUsername',
+      reason: 'newPasswordMatchesCurrentPassword',
     });
   });
 

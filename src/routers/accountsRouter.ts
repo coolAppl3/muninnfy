@@ -1298,7 +1298,7 @@ accountsRouter.patch('/details/password', async (req: Request, res: Response) =>
       await connection.rollback();
       res.status(409).json({
         message: `New password can't match current password.`,
-        reason: 'newPasswordMatchesUsername',
+        reason: 'newPasswordMatchesCurrentPassword',
       });
 
       return;
