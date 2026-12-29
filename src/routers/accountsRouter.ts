@@ -1298,7 +1298,7 @@ accountsRouter.patch('/details/password', async (req: Request, res: Response) =>
       await connection.rollback();
       res.status(409).json({
         message: `New password can't match current password.`,
-        reason: 'newPasswordMatchesUsername',
+        reason: 'newPasswordMatchesCurrentPassword',
       });
 
       return;
@@ -2455,7 +2455,7 @@ accountsRouter.post('/deletion/start', async (req: Request, res: Response) => {
         accounts.is_verified,
         accounts.failed_sign_in_attempts,
         
-        account_deletion.request_id !== null,
+        account_deletion.request_id,
         account_deletion.expiry_timestamp,
         account_deletion.failed_attempts
       FROM
