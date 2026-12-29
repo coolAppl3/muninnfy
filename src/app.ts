@@ -33,7 +33,7 @@ if (process.env.NODE_ENV?.toLowerCase() === 'development') {
           return callback(null, false);
         }
 
-        if (/^http:\/\/192\.168\.0\.\d{2}:(3000|5000)$/.test(origin)) {
+        if (/^http:\/\/192\.168\.1\.\d{2}:(3000|5000)$/.test(origin)) {
           return callback(null, true);
         }
 
