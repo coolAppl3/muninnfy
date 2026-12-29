@@ -1,9 +1,10 @@
 import { NotificationDetails, NotificationType } from '../../types/notificationTypes';
 import { FollowDetails, FollowRequest } from '../../types/socialTypes';
 
-const { VITE_WS_DEV_URL, VITE_WS_PROD_URL, MODE } = import.meta.env;
+const { VITE_WS_DEV_URL, MODE } = import.meta.env;
 
-const webSocketServerURL: string = MODE === 'development' ? VITE_WS_DEV_URL : VITE_WS_PROD_URL;
+const webSocketServerURL: string =
+  MODE === 'development' ? VITE_WS_DEV_URL : `wss://${window.location.hostname}`;
 
 type HandlerType = 'social' | 'notifications';
 
