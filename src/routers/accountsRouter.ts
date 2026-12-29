@@ -2455,7 +2455,7 @@ accountsRouter.post('/deletion/start', async (req: Request, res: Response) => {
         accounts.is_verified,
         accounts.failed_sign_in_attempts,
         
-        account_deletion.request_id !== null,
+        account_deletion.request_id,
         account_deletion.expiry_timestamp,
         account_deletion.failed_attempts
       FROM
