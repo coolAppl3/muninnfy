@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.0.1] (2026-12-29)
+
+### Changes
+
+- Adjusted CORS policy for local development.
+- Changed how `baseURL` in `axiosInstance` is determined.
+- Changed how `webSocketServerURL` is determined.
+
+
+### Bug Fixes
+
+- Fixed a typo in the errReason in PATCH `accounts/details/password`.
+- Fix a typo in the SQL query of POST `accounts/deletion/start`.
+
+
+### Chore Changes
+
+- Fixed npm package vulnerabilities.
+
+
 ## [1.0.0] (2026-08-04)
 
 ### Improvements
