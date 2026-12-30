@@ -15,7 +15,7 @@ export default function Faq(): JSX.Element {
 
       <main className='py-4'>
         <Container>
-          <section className='md:grid md:grid-cols-12 items-start gap-4'>
+          <section className='md:grid md:grid-cols-12 items-start md:gap-4'>
             <div className='md:col-span-8'>
               <h2 className='md:hidden text-title text-2xl font-medium mb-2'>
                 Frequently Asked Questions
