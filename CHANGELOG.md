@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.0.2] (2026-12-30)
+
+### Changes
+
+- Changed email resending logic to now await a confirmation of the email being sent and also account for email sending quotas.
+- Changed `from` value in `sendEmailService()`.
+
+
+### Chore Changes
+
+- Fix dependency-related issues.
+
+
 ## [1.0.1] (2026-12-29)
 
 ### Changes
