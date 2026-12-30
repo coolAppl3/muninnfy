@@ -21,7 +21,7 @@ type SendEmailService = {
 async function sendEmailService({ receiver, subject, html }: SendEmailService): Promise<void> {
   try {
     await emailTransporter.sendMail({
-      from: `Muninnfy <${process.env.TRANSPORTER_USER}>`,
+      from: `Muninnfy <no-reply@${process.env.TRANSPORTER_EMAIL}>`,
       to: receiver,
       subject,
       html,
