@@ -457,15 +457,30 @@ accountsRouter.patch('/verification/resendEmail', async (req: Request, res: Resp
       req
     );
 
-    await connection.commit();
-    res.json({});
-
-    await sendAccountVerificationEmailService({
+    const { emailSent, quotaReached } = await sendAccountVerificationEmailService({
       receiver: accountDetails.email,
       displayName: accountDetails.display_name,
       publicAccountId: accountDetails.public_account_id,
       verificationToken: accountDetails.verification_token,
     });
+
+    if (emailSent) {
+      await connection.commit();
+      res.json({});
+
+      return;
+    }
+
+    await connection.rollback();
+
+    if (quotaReached) {
+      res
+        .status(503)
+        .json({ message: `Temporarily can't send emails.`, reason: 'tempFailure' });
+      return;
+    }
+
+    res.status(503).json({ message: 'Failed to resend email.', reason: 'resendFailed' });
   } catch (err: unknown) {
     console.log(err);
     await connection?.rollback();
@@ -1666,14 +1681,29 @@ accountsRouter.patch('/details/email/resendEmail', async (req: Request, res: Res
       req
     );
 
-    await connection.commit();
-    res.json({});
-
-    await sendEmailUpdateStartEmailService({
+    const { emailSent, quotaReached } = await sendEmailUpdateStartEmailService({
       receiver: accountDetails.new_email,
       displayName: accountDetails.display_name,
       confirmationCode: accountDetails.confirmation_code,
     });
+
+    if (emailSent) {
+      await connection.commit();
+      res.json({});
+
+      return;
+    }
+
+    await connection.rollback();
+
+    if (quotaReached) {
+      res
+        .status(503)
+        .json({ message: `Temporarily can't send emails.`, reason: 'tempFailure' });
+      return;
+    }
+
+    res.status(503).json({ message: 'Failed to resend email.', reason: 'resendFailed' });
   } catch (err: unknown) {
     console.log(err);
     await connection?.rollback();
@@ -2134,15 +2164,30 @@ accountsRouter.patch('/recovery/resendEmail', async (req: Request, res: Response
       req
     );
 
-    await connection.commit();
-    res.json({});
-
-    await sendAccountRecoveryEmailService({
+    const { emailSent, quotaReached } = await sendAccountRecoveryEmailService({
       receiver: accountDetails.email,
       displayName: accountDetails.display_name,
       publicAccountId,
       recoveryToken: accountDetails.recovery_token,
     });
+
+    if (emailSent) {
+      await connection.commit();
+      res.json({});
+
+      return;
+    }
+
+    await connection.rollback();
+
+    if (quotaReached) {
+      res
+        .status(503)
+        .json({ message: `Temporarily can't send emails.`, reason: 'tempFailure' });
+      return;
+    }
+
+    res.status(503).json({ message: 'Failed to resend email.', reason: 'resendFailed' });
   } catch (err: unknown) {
     console.log(err);
     await connection?.rollback();
@@ -2667,14 +2712,29 @@ accountsRouter.patch('/deletion/resendEmail', async (req: Request, res: Response
       req
     );
 
-    await connection.commit();
-    res.json({});
-
-    await sendAccountDeletionEmailService({
+    const { emailSent, quotaReached } = await sendAccountDeletionEmailService({
       receiver: accountDetails.email,
       displayName: accountDetails.display_name,
       confirmationCode: accountDetails.confirmation_code,
     });
+
+    if (emailSent) {
+      await connection.commit();
+      res.json({});
+
+      return;
+    }
+
+    await connection.rollback();
+
+    if (quotaReached) {
+      res
+        .status(503)
+        .json({ message: `Temporarily can't send emails.`, reason: 'tempFailure' });
+      return;
+    }
+
+    res.status(503).json({ message: 'Failed to resend email.', reason: 'resendFailed' });
   } catch (err: unknown) {
     console.log(err);
     await connection?.rollback();
