@@ -14,7 +14,7 @@ export default function CookiePolicy(): JSX.Element {
 
       <main className='py-4'>
         <Container>
-          <section className='grid grid-cols-12 items-start gap-4'>
+          <section className='grid grid-cols-12 items-start md:gap-4'>
             <article className='text-description col-span-12 md:col-span-8'>
               <CookiePolicyMdx />
             </article>
