@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.4] (2026-12-31)
+
+### Features
+
+- Added "All rights reserved" statement in `Footer`.
+
+
 ## [1.0.3] (2026-12-30)
 
 ### Bug Fixes
