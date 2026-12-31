@@ -53,6 +53,8 @@ export default function Footer(): JSX.Element {
             ]}
           />
         </div>
+
+        <p className='text-xs text-title mt-4 md:text-center'>All rights reserved &copy;</p>
       </Container>
     </footer>
   );
