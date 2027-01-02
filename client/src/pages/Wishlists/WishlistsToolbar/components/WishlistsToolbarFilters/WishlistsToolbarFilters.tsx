@@ -236,7 +236,8 @@ export default function WishlistsToolbarFilters({
               dispatch({
                 type: 'setPrivacyLevel',
                 payload: {
-                  newValue: filters.privacyLevel ? null : PRIVATE_WISHLIST_PRIVACY_LEVEL,
+                  newValue:
+                    filters.privacyLevel === null ? PRIVATE_WISHLIST_PRIVACY_LEVEL : null,
                 },
               })
             }
@@ -288,7 +289,7 @@ export default function WishlistsToolbarFilters({
             onClick={() =>
               dispatch({
                 type: 'setIsFavorited',
-                payload: { newValue: filters.isFavorited ? null : true },
+                payload: { newValue: filters.isFavorited === null ? true : null },
               })
             }
             children={
