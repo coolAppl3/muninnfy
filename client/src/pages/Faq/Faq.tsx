@@ -65,8 +65,10 @@ export default function Faq(): JSX.Element {
                   answer={
                     <>
                       You can contact us at{' '}
-                      <span className='text-title font-medium'>support@muninnfy.com</span> for
-                      any questions or requests. We'll do our best to respond as soon as
+                      <span className='text-title font-medium'>
+                        support@muninnfy.yanalmohsen.com
+                      </span>{' '}
+                      for any questions or requests. We'll do our best to respond as soon as
                       possible.
                     </>
                   }

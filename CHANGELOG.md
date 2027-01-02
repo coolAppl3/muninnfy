@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.5] (2027-01-01)
+
+### Bug Fixes
+
+- Fixed invalid logic causing weird toggle button behavior in the filter section under `/wishlists`.
+- Fixed references to the old domain setup.
+
+
 ## [1.0.4] (2026-12-31)
 
 ### Features
