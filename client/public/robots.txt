@@ -17,4 +17,4 @@ Allow: /sign-up
 Allow: /sign-in
 Allow: /account/recovery
 
-Sitemap: https://muninnfy.com/sitemap.xml
+Sitemap: https://muninnfy.yanalmohsen.com/sitemap.xml

@@ -10,7 +10,9 @@ export default function accountRecoveryEmailTemplate({
   recoveryToken,
 }: AccountRecoveryEmailTemplate): string {
   const origin: string =
-    process.env.NODE_ENV === 'development' ? 'http://localhost:3000' : 'https://muninnfy.com';
+    process.env.NODE_ENV === 'development'
+      ? 'http://localhost:3000'
+      : 'https://muninnfy.yanalmohsen.com';
 
   return `
       <!DOCTYPE html>
